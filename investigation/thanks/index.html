@@ -52,32 +52,33 @@
 
 <div class="thanks">
   <div class="thanks-card">
-    <h1>Thank you for playing</h1>
+    <h1 data-i18n="h1">Thank you for playing</h1>
 
-    <p>Melissa's story ends here. Thank you for following Ashley all the way to the end of it.</p>
-    <p>"The Girl Who Went Missing" was written, shot, edited &amp; coded with love for the 2026 Simblreen edition by MylittleponyOh.</p>
+    <p data-i18n="end">Melissa's story ends here. Thank you for following Ashley all the way to the end of it.</p>
+    <p data-i18n="made">"The Girl Who Went Missing" was written, shot, edited &amp; coded with love for the 2026 Simblreen edition by MylittleponyOh.</p>
 
-    <h2>Last gift</h2>
-    <p> All in one folder. But choose the right link or you might get tricked!</p>
+    <h2 data-i18n="gift">Last gift</h2>
+    <p data-i18n="giftText"> All in one folder. But choose the right link or you might get tricked!</p>
     <div class="thanks-actions">
-      <a href="https://www.youtube.com./watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" target="_blank" rel="noopener" class="cta">IS IT THIS ONE?</a>
-      <a href="https://simfileshare.net/folder/277383/" target="_blank" rel="noopener" class="cta">OR IS IT THIS ONE?</a>
+      <a href="https://www.youtube.com./watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" target="_blank" rel="noopener" class="cta" data-i18n="cta1">IS IT THIS ONE?</a>
+      <a href="https://simfileshare.net/folder/277383/" target="_blank" rel="noopener" class="cta" data-i18n="cta2">OR IS IT THIS ONE?</a>
     </div>
 
-    <h2>Credits</h2>
-    <p>Thank you to the creators whose custom content brought this story to life:</p>
+    <h2 data-i18n="credits">Credits</h2>
+    <p data-i18n="creditsText">Thank you to the creators whose custom content brought this story to life:</p>
     <p class="thanks-credits" id="credit-line"></p>
 
     <ul class="thanks-list" id="link-list"></ul>
 
-    <p class="thanks-help">This story is fiction and deals with difficult themes. If anything in it stayed with you, you're not alone: France: 3919 &middot; US: 1-800-799-7233</p>
+    <p class="thanks-help" data-i18n="help">This story is fiction and deals with difficult themes. If anything in it stayed with you, you're not alone: France: 3919 &middot; US: 1-800-799-7233</p>
 
     <div class="thanks-actions">
-      <a href="https://mylittleponyoh.github.io/Simblreen2026/" class="cta">Back to the beginning</a>
+      <a href="https://mylittleponyoh.github.io/Simblreen2026/" class="cta" data-i18n="back">Back to the beginning</a>
     </div>
   </div>
 </div>
 
+<script src="../../assets/js/i18n.js"></script>
 <script>
   var CREDITS = [
     { name: "Algu" },
@@ -173,6 +174,23 @@
     }
   });
   fill("link-list", LINKS, "label");
+
+  Lang.apply({
+    fr: {
+      _title: "Merci - The Girl Who Went Missing",
+      h1: "Merci d’avoir joué",
+      end: "L’histoire de Melissa s’arrête ici. Merci d’avoir suivi Ashley jusqu’au bout.",
+      made: "« The Girl Who Went Missing » a été écrit, photographié, monté &amp; codé avec amour pour l’édition 2026 du Simblreen par MylittleponyOh.",
+      gift: "Dernier cadeau",
+      giftText: "Tout est dans un seul dossier. Mais choisissez le bon lien, sinon vous risquez de vous faire avoir !",
+      cta1: "C’EST CELUI-LÀ ?",
+      cta2: "OU C’EST CELUI-LÀ ?",
+      credits: "Crédits",
+      creditsText: "Merci aux créateurs et créatrices dont les créations (CC) ont donné vie à cette histoire :",
+      help: "Cette histoire est une fiction et aborde des thèmes difficiles. Si un passage vous a marqué, vous n’êtes pas seul(e) : France : 3919 &middot; États-Unis : 1-800-799-7233",
+      back: "Retour au début"
+    }
+  });
 </script>
 
 </body>
