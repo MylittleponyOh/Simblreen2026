@@ -19,6 +19,7 @@
 </head>
 <body>
 
+<script src="../../assets/js/i18n.js"></script>
 <script src="../../assets/js/state.js"></script>
 <script src="../../assets/js/slideshow.js"></script>
 <script src="../../assets/js/phone-overlay.js"></script>
@@ -30,30 +31,32 @@
   var SLIDES = [
     { img: IMG + "forest-6-01.jpg", speaker: "", text: "" },
     { img: IMG + "forest-6-02.jpg", speaker: "", text: "" },
-    { img: IMG + "forest-6-03.jpg", speaker: "ASHLEY", text: "Mr. Fern?" },
+    { img: IMG + "forest-6-03.jpg", speaker: "ASHLEY", text: "Mr. Fern?", fr: "Monsieur Fern ?" },
     { img: IMG + "forest-6-03.jpg", speaker: "", text: "" },
-    { img: IMG + "forest-6-03.jpg", speaker: "SETH",   text: "You know, it's a small town, Miss journalist from San Myshuno. I heard you're still digging into what happened to Melissa. But you need to stop." },
-    { img: IMG + "forest-6-04.jpg", speaker: "ASHLEY", text: "You know, others before you have threatened me, and I'm not the type to let go." },
-    { img: IMG + "forest-6-05.jpg", speaker: "SETH",   text: "You come into MY town, you stir up shit, and on top of that you think you're protected?! Don't make me laugh." },
-    { img: IMG + "forest-6-06.jpg", speaker: "ASHLEY", text: "Stirring up shit? Is that how you talk about your missing girlfriend?" },
-    { img: IMG + "forest-6-05.jpg", speaker: "SETH",   text: "My ex-girlfriend! I don't need any lessons from you, get lost!" },
-    { img: IMG + "forest-6-04.jpg", speaker: "ASHLEY", text: "That's exactly the kind of reaction that makes me want to stay and dig even deeper." },
+    { img: IMG + "forest-6-03.jpg", speaker: "SETH",   text: "You know, it's a small town, Miss journalist from San Myshuno. I heard you're still digging into what happened to Melissa. But you need to stop.", fr: "Vous savez, c’est une petite ville, mademoiselle la journaliste de San Myshuno... J'ai entendu dire que vous fouillez toujours pour savoir ce qui est arrivé à Melissa. Mais vous devez arrêter." },
+    { img: IMG + "forest-6-04.jpg", speaker: "ASHLEY", text: "You know, others before you have threatened me, and I'm not the type to let go.", fr: "Vous savez, d’autres avant vous m’ont menacée, et je ne suis pas du genre à lâcher prise." },
+    { img: IMG + "forest-6-05.jpg", speaker: "SETH",   text: "You come into MY town, you stir up shit, and on top of that you think you're protected?! Don't make me laugh.", fr: "Vous débarquez dans MA ville, vous remuez la merde, et en plus vous vous croyez protégée ?! Vous me faites rire !" },
+    { img: IMG + "forest-6-06.jpg", speaker: "ASHLEY", text: "Stirring up shit? Is that how you talk about your missing girlfriend?", fr: "Remuer la merde ? C’est comme ça que vous parlez de votre petite amie disparue ?" },
+    { img: IMG + "forest-6-05.jpg", speaker: "SETH",   text: "My ex-girlfriend! I don't need any lessons from you, get lost!", fr: "Mon ex ! Je n’ai pas de leçons à recevoir de vous, dégagez !" },
+    { img: IMG + "forest-6-04.jpg", speaker: "ASHLEY", text: "That's exactly the kind of reaction that makes me want to stay and dig even deeper.", fr: "C’est exactement le genre de réaction qui me donne envie de rester et de creuser encore plus." },
     { img: IMG + "forest-6-07.jpg", speaker: "", text: "" },
 
     // Flashbacks past / present
     { img: IMG + "forest-6-08.jpg", speaker: "", text: "" },
-    { img: IMG + "forest-6-07.jpg", speaker: "ASHLEY", text: "Oh... oh my God..." },
-    { img: IMG + "forest-6-07.jpg", speaker: "SETH",   text: "I told you to get lost, do you hear me?!" },
+    { img: IMG + "forest-6-07.jpg", speaker: "ASHLEY", text: "Oh... oh my God...", fr: "Oh... oh mon Dieu..." },
+    { img: IMG + "forest-6-07.jpg", speaker: "SETH",   text: "I told you to get lost, do you hear me?!", fr: "Je t'ai dit de dégager, t’entends ?!" },
     { img: IMG + "forest-6-09.jpg", speaker: "", text: "" },
     { img: IMG + "forest-6-10.jpg", speaker: "", text: "" },
-    { img: IMG + "forest-6-07.jpg", speaker: "ASHLEY", text: "I... I... what's..." },
+    { img: IMG + "forest-6-07.jpg", speaker: "ASHLEY", text: "I... I... what's...", fr: "Je... Je... qu’est-ce que..." },
     { img: IMG + "forest-6-11.jpg", speaker: "", text: "" },
     { img: IMG + "forest-6-13.jpg", speaker: "", text: "" },
-    { img: IMG + "forest-6-07.jpg", speaker: "SETH", text: "You were dead! I killed you!" },
+    { img: IMG + "forest-6-07.jpg", speaker: "SETH", text: "You were dead! I killed you!", fr: "Tu étais morte ! Je t’ai tuée !" },
     { img: IMG + "forest-6-07.jpg", speaker: "", text: "" },
     { img: IMG + "forest-6-07.jpg", speaker: "DAPHNE", text: "MELISSA!" },
-    { img: IMG + "forest-6-12.jpg", speaker: "SETH", text: "I...killed...you...", tone:"mumble" }
+    { img: IMG + "forest-6-12.jpg", speaker: "SETH", text: "I...killed...you...", fr: "Je... t’ai... tuée...", tone:"mumble" }
   ];
+
+  Lang.slides(SLIDES);
 
   var REC_INDEX = 3;
 
@@ -87,8 +90,9 @@
     type: "note",
     from: "Props",
     text: "Blood make-up, in case your Sims also have a bad day in the forest.",
+    fr: { from: "Accessoires", text: "Du faux sang, au cas où vos Sims passeraient aussi une mauvaise journée en forêt." },
     isNew: true,
-    attachment: { label: "Download the make-ups", url: GIFT_URL }
+    attachment: { label: "Download the make-ups", fr: "Télécharger le makeup", url: GIFT_URL }
   }];
 
   function setPhoneVisible(on) {
@@ -104,14 +108,14 @@
       if (rootEl) rootEl.classList.toggle("recording", onRec);
 
       if (onRec) {
-        initPhoneOverlay(RECORDER, { hasNew: true, newCount: 1, imgPath: PHONE_IMG });
+        initPhoneOverlay(Lang.items(RECORDER), { hasNew: true, newCount: 1, imgPath: PHONE_IMG });
         setPhoneVisible(true);
       } else {
         setPhoneVisible(false);
       }
 
       if (index === SLIDES.length - 1) {
-        initPhoneOverlay(GIFT, { hasNew: true, newCount: 1, imgPath: PHONE_IMG });
+        initPhoneOverlay(Lang.items(GIFT), { hasNew: true, newCount: 1, imgPath: PHONE_IMG });
         setPhoneVisible(true);
       }
 
